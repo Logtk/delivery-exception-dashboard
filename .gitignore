@@ -1,0 +1,11 @@
+.env
+logs/
+archive/
+error/
+inbox/
+output/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+scripts/python_path.txt
