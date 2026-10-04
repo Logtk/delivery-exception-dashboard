@@ -8,7 +8,13 @@ from src.approval import approve_exception, recover_stuck_processing_records
 from src.pdf_report import pdf_filename
 from src.queries import count_by_status, list_exceptions
 
-st.set_page_config(page_title="例外対応ダッシュボード", layout="wide")
+from pathlib import Path
+
+from PIL import Image
+
+# アイコンは _ops/app_icons/generate.py で生成(全アプリ共通デザイン)。タブとホーム画面用
+_ICON = Path(__file__).resolve().parent / "assets" / "icon-512.png"
+st.set_page_config(page_title="例外対応ダッシュボード", page_icon=Image.open(_ICON), layout="wide")
 settings = load_settings()
 db.init_db(settings.db_path)
 

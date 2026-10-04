@@ -24,3 +24,5 @@
   - 未確認: 実際にPDF生成が失敗した場合の画面(error行を手でDBに作り、警告文と一覧表示のみ確認。再試行承認のロジックはpytest済み)。
 
 - iPhone・PCから開けるようにした(常駐化+Tailscale serve)。`Field_Label_Generator`の方式を移植: `scripts/start-with-serve.ps1`が`streamlit run app.py`を`127.0.0.1:3018`(LAN非公開)で起動し`tailscale serve --https=8448`で公開、5分ごとにヘルスチェックして落ちていれば再起動。`scripts/setup-mobile.ps1`(管理者PowerShellで1回実行)がタスク`delivery-exception-dashboard-web`(SYSTEM権限・PC起動30秒後)を登録。URL: tailnet限定のHTTPS(ポート8448)。ポート使用状況は 3012=443, 3013=8443, 3014=8444, 3015=8445, 3016=8446, 3017=8447, 3018=8448。取り込み(`main.py import`)は仕様I3どおり手動CLIのまま。HTTP 200・静的ファイル200・websocket 101(httpsオリジン)をcurlで確認済み。
+
+- GitHub Public公開(2026-10-01、`Logtk/delivery-exception-dashboard`)。公開前に匿名化チェック(実名・Tailnetホスト名・勤務先の記述・ローカルのユーザー名パスを除去、README に匿名化宣言を追加)。PythonのパスはGit管理外の`scripts/python_path.txt`に分離(無ければPATH上のpython)。

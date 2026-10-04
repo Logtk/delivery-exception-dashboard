@@ -32,7 +32,7 @@ python -m pytest                            # テスト(Discordはモック、�
 
 ## GitHub / タスクスケジューラ / 外部連携
 
-- GitHub: 未定(合成データのみのためPublic化も可能。公開前に匿名化チェックを通す)
+- GitHub(Public、2026-10-01公開、匿名化チェック済み): https://github.com/Logtk/delivery-exception-dashboard
 - タスクスケジューラ: `delivery-exception-dashboard-web`(ダッシュボード常駐用、SYSTEM権限・起動時)。取り込みは仕様I3により手動CLI運用のまま
 - スマホ/PCからのアクセス: `https://<自分のTailnetのホスト名>:8448/`(Tailscale限定)。初回のみ管理者PowerShellで `powershell -ExecutionPolicy Bypass -File scripts\setup-mobile.ps1`
 - Discord: 異常系アラートで使う想定(実データ相当の値は載せない)
